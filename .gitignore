@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.serviceAccountKey.json
+firebase-debug.log
+.firebase/
+.firbaserc
+backend/serviceAccountKey.json
+documentation/Screenshots/*.tmp

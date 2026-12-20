@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Project Abstract - BloodLink</title>
+<style>
+  body { font-family: 'Times New Roman', serif; margin: 40px; color: #222; line-height: 1.6; max-width: 800px; }
+  h1 { color: #e63946; text-align: center; margin-bottom: 6px; font-size: 22px; }
+  h2 { color: #e63946; font-size: 16px; margin-top: 20px; border-bottom: 1px solid #e63946; padding-bottom: 3px; }
+  .sub { text-align: center; font-size: 13px; color: #555; margin-bottom: 22px; }
+  p, li { font-size: 14px; }
+  ul { margin-top: 4px; padding-left: 22px; }
+</style>
+</head>
+<body>
+  <h1>Community Blood Donor Registry and Emergency Request System</h1>
+  <div class="sub">
+    <strong>BloodLink</strong><br/>
+    Thanushree H K (4JD25CS232) &nbsp;•&nbsp; Vinuta Mahanatappa Ankanal (4JD25CS258) &nbsp;•&nbsp; Yashaswini V (4JD25CS252)<br/>
+    Guide: Usha K, Asst. Professor<br/>
+    Jain Institute of Technology, CSE — Societal Project 2026–27
+  </div>
+
+  <h2>Abstract</h2>
+  <p>BloodLink is a centralized, real-time web platform that connects blood donors, patients, and hospitals during emergencies. It provides role-based dashboards, automated donor matching by blood group and city, and secure email notifications with tokenized acceptance links. Donor contact details remain private until the donor explicitly accepts a request, ensuring consent and privacy.</p>
+
+  <h2>Problem Statement</h2>
+  <p>During medical emergencies, finding compatible blood donors quickly is difficult due to fragmented records, lack of centralized availability data, and privacy concerns around sharing contact details. Manual coordination causes critical delays that can cost lives.</p>
+
+  <h2>Objectives</h2>
+  <ul>
+    <li>Build a centralized donor registry with role-based access (Donor, Patient, Hospital, Admin).</li>
+    <li>Enable instant matching of compatible, available, and eligible donors by city.</li>
+    <li>Protect donor privacy until they explicitly consent to a request.</li>
+    <li>Provide hospitals with inventory tracking and low-stock alerts.</li>
+    <li>Give admins live dashboards and user management.</li>
+  </ul>
+
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Role-based registration with Firebase Authentication.</li>
+    <li>Emergency request form that filters donors by blood compatibility, city, availability, consent, and 90-day eligibility.</li>
+    <li>Automated email alerts via Nodemailer with secure tokenized "Accept Request" links.</li>
+    <li>Donor acceptance auto-creates donation records, updates eligibility, and reveals patient contact.</li>
+    <li>Hospital inventory with real-time updates and low-stock alerts.</li>
+    <li>Admin dashboard with live charts (donors by blood group, request status, stock) and user management.</li>
+  </ul>
+
+  <h2>Technology Stack</h2>
+  <ul>
+    <li><strong>Frontend:</strong> React 18 (Vite), Bootstrap 5, React Router, Axios, Recharts</li>
+    <li><strong>Backend:</strong> Node.js, Express.js, Nodemailer, express-rate-limit</li>
+    <li><strong>Database &amp; Auth:</strong> Firebase Firestore, Firebase Authentication</li>
+    <li><strong>Hosting:</strong> Render (backend), Firebase Hosting (frontend)</li>
+  </ul>
+
+  <h2>SDG Mapping</h2>
+  <ul>
+    <li><strong>SDG-3 (Good Health &amp; Well-being):</strong> Timely access to safe blood reduces mortality.</li>
+    <li><strong>SDG-11 (Sustainable Cities &amp; Communities):</strong> Strengthens local health resilience through community donor networks.</li>
+  </ul>
+
+  <h2>Conclusion</h2>
+  <p>BloodLink demonstrates how real-time web technologies and privacy-first design can significantly reduce delays in emergency blood availability, providing a scalable model for community health systems.</p>
+</body>
+</html>

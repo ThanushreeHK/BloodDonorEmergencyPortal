@@ -1,0 +1,42 @@
+const emailService = require('../services/emailService');
+const { db } = require('../config/db');
+
+exports.sendEmergencyEmail = async (req, res) => {
+  try {
+    const { donorEmail, donorName, patientName, bloodGroup, hospital, token, donorId } = req.body;
+    if (!donorEmail || !token) {
+      return res.status(400).json({ success: false, message: 'Missing required fields' });
+    }
+    const result = await emailService.sendEmergencyRequestEmail(
+      donorEmail, donorName, patientName, bloodGroup, hospital, token, donorId || 'unknown'
+    );
+    res.status(200).json({ success: true, data: result, message: 'Email sent' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.getNotifications = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const snap = await db.collection('notifications')
+      .where('userId', '==', userId)
+      .orderBy('createdAt', 'desc')
+      .limit(50)
+      .get();
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    res.json({ success: true, data: list });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
+};
+
+exports.markAsRead = async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.collection('notifications').doc(id).update({ read: true });
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, message: e.message });
+  }
+};

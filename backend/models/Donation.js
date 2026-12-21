@@ -6,7 +6,7 @@ class Donation {
     this.bloodGroup = data.bloodGroup || '';
     this.hospital = data.hospital || '';
     this.city = data.city || '';
-    this.units = Number(data.units) || 1;
+    this.units = Number(data.units ?? 1);
     this.date = data.date || new Date().toISOString();
     this.createdAt = data.createdAt || new Date().toISOString();
   }

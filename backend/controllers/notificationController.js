@@ -21,12 +21,14 @@ exports.getNotifications = async (req, res) => {
     const { userId } = req.params;
     const snap = await db.collection('notifications')
       .where('userId', '==', userId)
-      .orderBy('createdAt', 'desc')
-      .limit(50)
       .get();
+
     const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    res.json({ success: true, data: list });
+    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    res.json({ success: true, data: list.slice(0, 50) });
   } catch (e) {
+    console.error('getNotifications error:', e);
     res.status(500).json({ success: false, message: e.message });
   }
 };

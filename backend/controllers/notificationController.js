@@ -23,8 +23,7 @@ exports.sendEmergencyEmail = async (req, res) => {
 /**
  * GET /api/notifications/user/:userId
  * Fetch all notifications for a user.
- * Note: .orderBy() removed from Firestore query to avoid needing a
- * composite index (userId + createdAt). Sorting is done in JS instead.
+ * Sorting is done in JS (not Firestore .orderBy) so no composite index is required.
  */
 exports.getNotifications = async (req, res) => {
   try {
@@ -45,7 +44,7 @@ exports.getNotifications = async (req, res) => {
 
 /**
  * PUT /api/notifications/:id/read
- * Mark a single notification as read (does NOT delete it).
+ * Mark a single notification as read (does NOT delete).
  */
 exports.markAsRead = async (req, res) => {
   try {

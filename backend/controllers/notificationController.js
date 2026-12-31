@@ -1,6 +1,10 @@
 const emailService = require('../services/emailService');
 const { db } = require('../config/db');
 
+/**
+ * POST /api/notifications/emergency-email
+ * Directly send an emergency request email to a donor.
+ */
 exports.sendEmergencyEmail = async (req, res) => {
   try {
     const { donorEmail, donorName, patientName, bloodGroup, hospital, token, donorId } = req.body;
@@ -16,6 +20,12 @@ exports.sendEmergencyEmail = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/notifications/user/:userId
+ * Fetch all notifications for a user.
+ * Note: .orderBy() removed from Firestore query to avoid needing a
+ * composite index (userId + createdAt). Sorting is done in JS instead.
+ */
 exports.getNotifications = async (req, res) => {
   try {
     const { userId } = req.params;
@@ -33,6 +43,10 @@ exports.getNotifications = async (req, res) => {
   }
 };
 
+/**
+ * PUT /api/notifications/:id/read
+ * Mark a single notification as read (does NOT delete it).
+ */
 exports.markAsRead = async (req, res) => {
   try {
     const { id } = req.params;
